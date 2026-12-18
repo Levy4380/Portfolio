@@ -46,7 +46,7 @@ The working name of the visual identity is **Warm Workstation**. It borrows the 
 
 | # | Principle | What it means in practice |
 | --- | --- | --- |
-| 1 | **Familiar grammar, original material.** | Every interaction a Windows user expects (double-click to open, click taskbar to restore, title bar to drag) works as expected. No Aero glass gradients, no Windows logos, no copied icons or sounds. |
+| 1 | **Familiar grammar, original material.** | Every interaction a Windows user expects (click to open, click taskbar to restore, title bar to drag) works as expected. No Aero glass gradients, no Windows logos, no copied icons or sounds. |
 | 2 | **Content first, chrome second.** | Chrome is thin, quiet and consistent. Window bodies use real document typography. Decoration never competes with project content. |
 | 3 | **Nothing is lost.** | Opening a window never closes another. Minimizing never destroys state. Only an explicit close removes a window. |
 | 4 | **The URL tells the truth.** | The address bar always points at the content in the foreground window, so links can be shared and refreshed. |
@@ -674,7 +674,7 @@ Each UI-facing action dispatches to the reducer and then, if needed, navigates. 
 
 | Action creator | Dispatch | Navigation |
 | --- | --- | --- |
-| `openContent(component, { originId? })`: double-click or Enter on a shortcut, Start menu item, `ProjectCard` | `OPEN` with `contentId` and `preset` | **push** `component.path` |
+| `openContent(component, { originId? })`: click or Enter on a shortcut, Start menu item, `ProjectCard` | `OPEN` with `contentId` and `preset` | **push** `component.path` |
 | `focusWindow(id)`: pointerdown inside a window, or a taskbar click on an inactive or minimized item | `FOCUS` | **replace** with `pathFor(contentId)` |
 | `minimizeWindow(id)`: control button, or taskbar click on the active item | `MINIMIZE` | If it was active: **replace** with the next active window's path, or `/` |
 | `closeWindow(id)` | `CLOSE` | If `resolvePath(location.pathname)` points at this window's content: **replace** with the next active window's path, or `/`. Otherwise no navigation. |
@@ -707,7 +707,7 @@ sequenceDiagram
   participant Reducer as windowReducer
   participant Router as React Router
   participant Sync as RouteWindowSync
-  User->>Actions: double-click "Catalog storefront"
+  User->>Actions: click "Catalog storefront"
   Actions->>Reducer: OPEN project:catalog-storefront
   Reducer-->>Reducer: create + activate
   Actions->>Router: navigate push /projects/catalog-storefront
@@ -965,7 +965,7 @@ The mode is passed as a prop from `WindowManager` to `Window`. Geometry is compu
 
 - Tailwind 4 already applies `hover:` only on devices with `(hover: hover)`, so hover styles never stick on touch.
 - `pointer-coarse:` (built into Tailwind 4) raises control hit areas to 44×44: `pointer-coarse:size-11`.
-- **Icon activation by pointer type:** on the desktop, a single mouse click selects and opens. Inside a folder window, `pointerType === 'mouse'` gives single click to select and double click to open. For `touch` and `pen`, a single tap opens. This is decided per event, not per breakpoint, so a touch laptop behaves correctly.
+- **Icon activation:** one click or tap opens, for every pointer type, on the desktop and inside folder windows. Nothing in the product requires a double click.
 - `index.html`'s viewport meta gains `viewport-fit=cover` so `env(safe-area-inset-bottom)` works.
 
 ---
