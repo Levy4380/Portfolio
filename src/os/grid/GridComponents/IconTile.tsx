@@ -1,4 +1,4 @@
-import { memo, useRef, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
+import { memo, type ReactNode } from 'react';
 
 import { cn } from '../../../lib/cn.ts';
 import type { IconGridVariant } from '../../contracts.ts';
@@ -37,12 +37,8 @@ export interface IconTileProps {
 /**
  * Icon, label and optional file name. Selection and the tab stop belong to the grid.
  *
- * Pointer rules (design.md §8.5) are decided per event from `pointerType`:
- * - `mouse` on the desktop: a single click selects and opens.
- * - `mouse` inside a folder window: a click selects, the second click of a double click opens.
- * - `touch` / `pen`: a single tap selects and opens.
- * - No known pointer (assistive-technology click, programmatic click): treated as
- *   an activation, because those users cannot double click.
+ * One click or tap (mouse, touch, pen, assistive technology) selects and opens,
+ * on the desktop and inside folder windows alike (design.md §8.5).
  */
 function IconTileComponent({
   id,
@@ -58,21 +54,8 @@ function IconTileComponent({
   onOpen,
   onFocusItem,
 }: IconTileProps) {
-  const pointerType = useRef('');
-
-  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    pointerType.current = event.pointerType;
-  };
-
-  const handleClick = (event: MouseEvent<HTMLDivElement>) => {
-    const type = pointerType.current;
-    pointerType.current = '';
-
+  const handleClick = () => {
     onSelect();
-    if (type === 'mouse' && variant === 'window') {
-      if (event.detail >= 2) onOpen();
-      return;
-    }
     onOpen();
   };
 
@@ -88,7 +71,6 @@ function IconTileComponent({
       aria-label={title}
       title={tooltip}
       className={cn(tile.base, tile[variant])}
-      onPointerDown={handlePointerDown}
       onClick={handleClick}
       onFocus={onFocusItem}
     >
