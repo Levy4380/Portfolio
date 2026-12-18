@@ -40,6 +40,8 @@ export function ProjectCard({
           <h5 className="text-heading font-semibold text-fg">
             <button
               type="button"
+              title={translation('os.openItem', { title: translation(file.title) })}
+              aria-label={translation('os.openItem', { title: translation(file.title) })}
               className="text-left after:absolute after:inset-0 after:rounded-tile focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-focus"
               onClick={() =>
                 openContent(file, originId !== undefined ? { originId } : undefined)

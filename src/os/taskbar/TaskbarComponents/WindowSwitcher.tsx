@@ -85,6 +85,8 @@ export function WindowSwitcher({
                 <button
                   type="button"
                   aria-current={isActive || undefined}
+                  title={translation(instance.minimized ? 'os.restoreItem' : 'os.switchToItem', { title })}
+                  aria-label={`${title}, ${state}`}
                   onClick={() => {
                     onFocusWindow(instance.id);
                     onClose(false);
@@ -111,6 +113,7 @@ export function WindowSwitcher({
                 <button
                   type="button"
                   aria-label={`${translation('os.close')} ${title}`}
+                  title={translation('os.closeItem', { title })}
                   onClick={() => {
                     // The row is about to unmount; keep focus inside the sheet.
                     onFocusSheet();

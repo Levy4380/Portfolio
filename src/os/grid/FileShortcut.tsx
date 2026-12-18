@@ -33,6 +33,7 @@ export function FileShortcut({
     <IconTile
       id={file.id}
       title={translation(file.title)}
+      tooltip={translation('os.openItem', { title: translation(file.title) })}
       fileName={file.fileName}
       icon={<FileIcon kind={kind} badge={badge} size={size} />}
       variant={grid.variant}

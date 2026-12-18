@@ -30,6 +30,7 @@ export function FolderShortcut({
     <IconTile
       id={folder.id}
       title={translation(folder.title)}
+      tooltip={translation('os.openItem', { title: translation(folder.title) })}
       icon={<FolderIcon accent={accent} />}
       variant={grid.variant}
       selected={grid.selectedId === folder.id}

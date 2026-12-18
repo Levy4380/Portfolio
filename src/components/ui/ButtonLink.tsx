@@ -7,6 +7,8 @@ type SharedProps = {
   children: ReactNode;
   variant?: 'primary' | 'secondary';
   className?: string;
+  /** Hover tooltip naming the action. */
+  title?: string;
 };
 
 /**
@@ -25,12 +27,12 @@ const variants = {
 } as const;
 
 export function ButtonLink(props: ButtonLinkProps) {
-  const { children, variant = 'primary', className } = props;
+  const { children, variant = 'primary', className, title } = props;
   const classes = cn(base, variants[variant], className);
 
   if ('to' in props) {
     return (
-      <Link to={props.to} className={classes}>
+      <Link to={props.to} className={classes} title={title} aria-label={title}>
         {children}
       </Link>
     );
@@ -38,7 +40,13 @@ export function ButtonLink(props: ButtonLinkProps) {
 
   if ('onClick' in props) {
     return (
-      <button type="button" className={classes} onClick={props.onClick}>
+      <button
+        type="button"
+        className={classes}
+        title={title}
+        aria-label={title}
+        onClick={props.onClick}
+      >
         {children}
       </button>
     );
@@ -48,6 +56,8 @@ export function ButtonLink(props: ButtonLinkProps) {
     <a
       href={props.href}
       className={classes}
+      title={title}
+      aria-label={title}
       target="_blank"
       rel="noopener noreferrer"
     >

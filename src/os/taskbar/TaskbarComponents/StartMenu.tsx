@@ -179,6 +179,8 @@ export function StartMenu({
             data-menu-level="root"
             tabIndex={-1}
             className={itemClass}
+            title={translation('os.openItem', { title: translation(place.title) })}
+            aria-label={translation('os.openItem', { title: translation(place.title) })}
             onMouseEnter={() => setNetworksOpen(false)}
             onFocus={() => setNetworksOpen(false)}
             onClick={() => {
@@ -208,6 +210,8 @@ export function StartMenu({
           aria-haspopup="menu"
           aria-expanded={networksOpen}
           aria-controls="start-networks"
+          title={translation('os.showNetworks')}
+          aria-label={translation('os.networks')}
           className={itemClass}
           onClick={openNetworks}
           onFocus={openNetworks}
@@ -240,6 +244,8 @@ export function StartMenu({
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  title={translation('os.openInNewTab', { title: translation(link.title) })}
+                  aria-label={translation('os.openInNewTab', { title: translation(link.title) })}
                   className={itemClass}
                   onClick={() => onClose(true)}
                 >

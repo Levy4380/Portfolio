@@ -25,6 +25,8 @@ export function ContactWidget() {
           {translation('os.widget.reach')}{' '}
           <a
             href={`mailto:${site.email}`}
+            title={translation('os.sendEmailTo', { email: site.email })}
+            aria-label={translation('os.sendEmailTo', { email: site.email })}
             className="focus-ring rounded-chip font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-strong"
           >
             {site.email}
@@ -34,6 +36,7 @@ export function ContactWidget() {
       <button
         type="button"
         aria-label={translation('os.widget.action')}
+        title={translation('os.widget.action')}
         onClick={() => openContent(ContactFile)}
         className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-on-accent touch-manipulation transition-colors duration-120 focus-ring hover:bg-accent-strong active:scale-97 active:bg-accent-strong motion-reduce:transform-none"
       >

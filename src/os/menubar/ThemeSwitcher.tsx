@@ -59,7 +59,7 @@ export function ThemeSwitcher() {
         role="radio"
         aria-checked={theme === 'light'}
         aria-label={translation('os.lightTheme')}
-        title={translation('os.lightTheme')}
+        title={translation('os.switchToLightTheme')}
         onClick={() => select('light')}
         className={segmentClass}
       >
@@ -71,7 +71,7 @@ export function ThemeSwitcher() {
         role="radio"
         aria-checked={theme === 'dark'}
         aria-label={translation('os.darkTheme')}
-        title={translation('os.darkTheme')}
+        title={translation('os.switchToDarkTheme')}
         onClick={() => select('dark')}
         className={segmentClass}
       >

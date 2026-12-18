@@ -66,6 +66,7 @@ export function LanguageMenu({ menuRef, onKeyDown, onClose }: LanguageMenuProps)
           role="menuitemradio"
           aria-checked={language === code}
           aria-label={translation(label)}
+          title={translation('os.switchLanguageTo', { language: translation(label) })}
           tabIndex={-1}
           className={cn(itemClass, 'aria-checked:bg-glass-active')}
           onClick={() => choose(code, label)}

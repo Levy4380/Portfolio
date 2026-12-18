@@ -40,10 +40,17 @@ export const ProfileFile = defineOpenable(
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-display font-semibold">{site.name}</h3>
             <div className="flex flex-wrap items-center gap-2">
-              <ButtonLink variant="secondary" onClick={() => openRegistered('folder:about')}>
+              <ButtonLink
+                variant="secondary"
+                title={translation('os.openItem', { title: translation('aboutme.foldername') })}
+                onClick={() => openRegistered('folder:about')}
+              >
                 {translation('aboutme.profile.seeMore')}
               </ButtonLink>
-              <ButtonLink onClick={() => openRegistered('profile:contact')}>
+              <ButtonLink
+                title={translation('os.openItem', { title: translation('aboutme.contact.title') })}
+                onClick={() => openRegistered('profile:contact')}
+              >
                 {translation('aboutme.profile.contact')}
               </ButtonLink>
             </div>
@@ -62,6 +69,7 @@ export const ProfileFile = defineOpenable(
             <h4 className={subheading}>{translation('aboutme.profile.selectedWork')}</h4>
             <ButtonLink
               variant="secondary"
+              title={translation('os.openItem', { title: translation('projects.foldername') })}
               onClick={() => {
                 openContent(ProjectsFolder, { originId: windowId });
               }}
@@ -73,6 +81,8 @@ export const ProfileFile = defineOpenable(
             {translation('aboutme.profile.agencyBefore')}{' '}
             <a
               href={TONICA_URL}
+              title={translation('os.openInNewTab', { title: 'wearetonica' })}
+              aria-label={translation('os.openInNewTab', { title: 'wearetonica' })}
               target="_blank"
               rel="noopener noreferrer"
               className="text-accent underline decoration-accent/40 underline-offset-2 focus-ring rounded-sm hover:decoration-accent"

@@ -21,6 +21,8 @@ const label = {
 export interface IconTileProps {
   id: string;
   title: string;
+  /** Hover tooltip naming the action, for example "Open Profile". */
+  tooltip: string;
   icon: ReactNode;
   variant: IconGridVariant;
   fileName?: string;
@@ -36,7 +38,8 @@ export interface IconTileProps {
  * Icon, label and optional file name. Selection and the tab stop belong to the grid.
  *
  * Pointer rules (design.md §8.5) are decided per event from `pointerType`:
- * - `mouse`: a click selects, the second click of a double click opens.
+ * - `mouse` on the desktop: a single click selects and opens.
+ * - `mouse` inside a folder window: a click selects, the second click of a double click opens.
  * - `touch` / `pen`: a single tap selects and opens.
  * - No known pointer (assistive-technology click, programmatic click): treated as
  *   an activation, because those users cannot double click.
@@ -44,6 +47,7 @@ export interface IconTileProps {
 function IconTileComponent({
   id,
   title,
+  tooltip,
   icon,
   variant,
   fileName,
@@ -65,7 +69,7 @@ function IconTileComponent({
     pointerType.current = '';
 
     onSelect();
-    if (type === 'mouse') {
+    if (type === 'mouse' && variant === 'window') {
       if (event.detail >= 2) onOpen();
       return;
     }
@@ -81,7 +85,8 @@ function IconTileComponent({
       aria-describedby={describedBy}
       data-id={id}
       tabIndex={tabIndex}
-      title={title}
+      aria-label={title}
+      title={tooltip}
       className={cn(tile.base, tile[variant])}
       onPointerDown={handlePointerDown}
       onClick={handleClick}

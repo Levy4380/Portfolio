@@ -12,7 +12,7 @@ const pinned: readonly { target: Openable; Icon: typeof User }[] = [
   { target: AboutMeFolder, Icon: Folder },
 ];
 
-/** Fixed-width icon buttons. The name sits above the bar so the row never shifts. */
+/** Fixed-width icon buttons. The action ("Open Profile") sits above the bar so the row never shifts. */
 const pinClass =
   'group relative grid size-10 place-items-center rounded-control text-fg-inverse transition-colors duration-120 focus-ring focus-visible:-outline-offset-2 hover:bg-glass-hover focus-visible:bg-glass-hover active:scale-97 active:bg-glass-active motion-reduce:active:scale-100';
 
@@ -30,7 +30,7 @@ export function PinnedLinks() {
         <li key={target.id}>
           <button
             type="button"
-            aria-label={translation(target.title)}
+            aria-label={translation('os.openItem', { title: translation(target.title) })}
             onClick={() => openContent(target)}
             className={pinClass}
           >
@@ -45,7 +45,7 @@ export function PinnedLinks() {
                 'group-focus-visible:opacity-100 group-focus-visible:delay-0',
               )}
             >
-              {translation(target.title)}
+              {translation('os.openItem', { title: translation(target.title) })}
             </span>
           </button>
         </li>

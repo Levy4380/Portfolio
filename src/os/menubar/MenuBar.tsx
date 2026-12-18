@@ -68,6 +68,7 @@ export function MenuBar({
             aria-expanded={languageOpen}
             aria-controls={LANGUAGE_MENU_ID}
             aria-label={`${translation('os.language')}, ${current}`}
+            title={translation('os.changeLanguage')}
             onClick={onToggleLanguage}
             className="flex h-7 cursor-pointer items-center gap-1.5 rounded-control px-2 text-label font-medium text-fg-inverse select-none touch-manipulation transition-colors duration-120 focus-ring focus-visible:-outline-offset-2 hover:bg-glass-hover active:bg-glass-active aria-expanded:bg-glass-active"
           >

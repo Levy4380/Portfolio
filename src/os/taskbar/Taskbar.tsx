@@ -94,6 +94,7 @@ export function Taskbar({
             ref={windowsRef}
             type="button"
             aria-label={translation('os.openWindowsCount', { count })}
+            title={translation('os.showOpenWindows')}
             aria-haspopup="dialog"
             aria-expanded={switcherOpen}
             aria-controls={WINDOW_SWITCHER_ID}

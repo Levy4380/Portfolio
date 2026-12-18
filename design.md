@@ -917,7 +917,7 @@ The top hits are not children of the title bar, so a resize `pointerdown` does n
 | Windows | `100 + order index` | Inline `zIndex` on the frame. DOM order stays by `openedAt` so iframes and media never remount when focus changes. |
 | Taskbar | 1000 | Always above every window |
 | Start menu, switcher sheet | 1100 | |
-| Tooltips | 1200 | Native `title` in v1; reserved for custom tooltips |
+| Tooltips | 1200 | Native `title` in v1; reserved for custom tooltips. Every interactive element names its action ("Open Profile", "Close About Me") and carries an `aria-label`. |
 | Skip links, live region | 1300 | |
 
 There's no cap on open windows. With all content open (fewer than 30 entries in practice), the window z-index range stays far below 1000.
@@ -965,7 +965,7 @@ The mode is passed as a prop from `WindowManager` to `Window`. Geometry is compu
 
 - Tailwind 4 already applies `hover:` only on devices with `(hover: hover)`, so hover styles never stick on touch.
 - `pointer-coarse:` (built into Tailwind 4) raises control hit areas to 44×44: `pointer-coarse:size-11`.
-- **Icon activation by pointer type:** `pointerType === 'mouse'` gives single click to select and double click to open. For `touch` and `pen`, a single tap opens. This is decided per event, not per breakpoint, so a touch laptop behaves correctly.
+- **Icon activation by pointer type:** on the desktop, a single mouse click selects and opens. Inside a folder window, `pointerType === 'mouse'` gives single click to select and double click to open. For `touch` and `pen`, a single tap opens. This is decided per event, not per breakpoint, so a touch laptop behaves correctly.
 - `index.html`'s viewport meta gains `viewport-fit=cover` so `env(safe-area-inset-bottom)` works.
 
 ---

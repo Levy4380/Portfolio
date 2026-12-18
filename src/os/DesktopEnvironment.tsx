@@ -43,13 +43,19 @@ function Shell() {
       {hasActiveWindow ? (
         <a
           href="#active-window"
+          aria-label={translation('os.skipToActiveWindow')}
           className={skipLinkClass}
           onClick={skipTo('active-window')}
         >
           {translation('os.skipToActiveWindow')}
         </a>
       ) : null}
-      <a href="#taskbar" className={skipLinkClass} onClick={skipTo('taskbar')}>
+      <a
+        href="#taskbar"
+        aria-label={translation('os.skipToTaskbar')}
+        className={skipLinkClass}
+        onClick={skipTo('taskbar')}
+      >
         {translation('os.skipToTaskbar')}
       </a>
       <h1 className="sr-only">

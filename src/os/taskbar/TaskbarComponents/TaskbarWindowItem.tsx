@@ -63,7 +63,11 @@ function TaskbarWindowItemComponent({
       type="button"
       aria-pressed={isActive}
       data-minimized={minimized ? '' : undefined}
-      title={minimized ? translation('os.minimizedTitle', { title }) : title}
+      aria-label={minimized ? translation('os.minimizedTitle', { title }) : title}
+      title={translation(
+        minimized ? 'os.restoreItem' : isActive ? 'os.minimizeItem' : 'os.switchToItem',
+        { title },
+      )}
       onClick={handleClick}
       onMouseDown={handleMouseDown}
       onAuxClick={handleAuxClick}
