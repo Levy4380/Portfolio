@@ -53,6 +53,8 @@ function WindowErrorNotice({ windowId }: { windowId: WindowId }) {
       <button
         type="button"
         className="focus-ring rounded-control border border-edge px-3 py-1.5 text-ui font-semibold text-fg hover:bg-chrome-hover active:bg-chrome-press"
+        title={translation('os.closeWindow')}
+        aria-label={translation('os.closeWindow')}
         onClick={() => closeWindow(windowId)}
       >
         {translation('os.closeWindow')}

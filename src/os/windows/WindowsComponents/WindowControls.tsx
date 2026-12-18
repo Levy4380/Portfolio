@@ -48,6 +48,7 @@ export function WindowControls({
         type="button"
         className={hit}
         aria-label={`${translation('os.close')} ${title}`}
+        title={translation('os.closeItem', { title })}
         onClick={onClose}
       >
         <span
@@ -65,6 +66,7 @@ export function WindowControls({
         className={hit}
         data-control="minimize"
         aria-label={`${translation('os.minimize')} ${title}`}
+        title={translation('os.minimizeItem', { title })}
         onClick={onMinimize}
       >
         <span
@@ -82,6 +84,7 @@ export function WindowControls({
           type="button"
           className={hit}
           aria-label={`${translation(maximized ? 'os.restore' : 'os.maximize')} ${title}`}
+          title={translation(maximized ? 'os.restoreItem' : 'os.maximizeItem', { title })}
           onClick={onToggleMaximize}
         >
           <span

@@ -37,6 +37,7 @@ export function NotFoundDocument({
       </p>
       <div className="flex flex-wrap gap-3">
         <ButtonLink
+          title={translation('notfound.openProjects')}
           onClick={() => {
             openContent(ProjectsFolder, { originId: windowId });
           }}
@@ -45,6 +46,7 @@ export function NotFoundDocument({
         </ButtonLink>
         <ButtonLink
           variant="secondary"
+          title={translation('os.goToDesktop')}
           onClick={() => {
             navigate('/');
           }}

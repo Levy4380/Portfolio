@@ -79,6 +79,8 @@ export function FolderChrome({
                 key={place.id}
                 type="button"
                 aria-current={current ? 'page' : undefined}
+                title={translation('os.openItem', { title: translation(place.title) })}
+                aria-label={translation('os.openItem', { title: translation(place.title) })}
                 className={cn(
                   'flex w-full items-center gap-2 rounded-control px-2 py-1.5 text-left text-ui text-fg focus-ring',
                   current ? 'bg-window' : 'hover:bg-chrome-hover active:bg-chrome-press',

@@ -38,6 +38,8 @@ export function StartButton({ ref, open, onToggle, onOpenFrom, controlsId }: Sta
       aria-haspopup="menu"
       aria-expanded={open}
       aria-controls={controlsId}
+      title={translation(open ? 'os.closeStartMenu' : 'os.openStartMenu')}
+      aria-label={translation('os.start')}
       onClick={onToggle}
       onKeyDown={handleKeyDown}
       className={cn(

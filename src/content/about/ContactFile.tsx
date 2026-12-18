@@ -37,6 +37,9 @@ export const ContactFile = defineOpenable(
           {lines.map((line) => {
             const external = !line.href.startsWith('mailto:');
             const text = line.text.includes('@') ? line.text : translation(line.text as TranslationKey);
+            const action = external
+              ? translation('os.openInNewTab', { title: text })
+              : translation('os.sendEmailTo', { email: site.email });
             return (
               <li
                 key={line.label}
@@ -47,6 +50,8 @@ export const ContactFile = defineOpenable(
                 </span>
                 <a
                   href={line.href}
+                  title={action}
+                  aria-label={action}
                   className={link}
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 >

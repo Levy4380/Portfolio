@@ -47,12 +47,21 @@ export function defineCase(config: CaseConfig): Openable {
         <div className="flex min-h-full flex-col bg-window text-fg">
           <div className="flex flex-wrap gap-2 border-b border-line bg-sunken px-4 py-2">
             {config.liveUrl ? (
-              <ButtonLink href={config.liveUrl}>{translation('projects.visitSite')}</ButtonLink>
+              <ButtonLink
+                href={config.liveUrl}
+                title={translation('os.openInNewTab', { title: translation(config.title) })}
+              >
+                {translation('projects.visitSite')}
+              </ButtonLink>
             ) : null}
             {config.caseUrl ? (
-              <ButtonLink href={config.caseUrl} variant={config.liveUrl ? 'secondary' : 'primary'}>
-              {translation('projects.caseStudy')}
-            </ButtonLink>
+              <ButtonLink
+                href={config.caseUrl}
+                variant={config.liveUrl ? 'secondary' : 'primary'}
+                title={translation('os.openInNewTab', { title: translation('projects.caseStudy') })}
+              >
+                {translation('projects.caseStudy')}
+              </ButtonLink>
             ) : null}
           </div>
           <article className="flex flex-col gap-6 px-6 pt-6">
